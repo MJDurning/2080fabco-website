@@ -37,7 +37,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
 
 // One restrained reveal per element, skipped entirely under prefers-reduced-motion
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealTargets = document.querySelectorAll('.ledger-row, .work-card, .step, .shop-grid > *, .about-grid > *, .contact-grid > *');
+const revealTargets = document.querySelectorAll('.ledger-row, .work-card, .step, .shop-grid > *, .about-grid > *, .contact-grid > *, .category-grid > li, .organizer-band > *, .coaster-feature > *');
 if (!reduceMotion && 'IntersectionObserver' in window) {
   revealTargets.forEach(el => el.classList.add('reveal'));
   const io = new IntersectionObserver((entries) => {
@@ -46,6 +46,14 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   revealTargets.forEach(el => io.observe(el));
+}
+
+// Homepage only: old in-page links to the custom-work sections now open /custom-projects/
+const movedSections = ['#capabilities', '#work', '#process', '#contact', '#project-reviews', '#leave-a-review'];
+if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+  window.addEventListener('hashchange', () => {
+    if (movedSections.includes(window.location.hash)) window.location.replace('/custom-projects/' + window.location.hash);
+  });
 }
 
 const yearEl = document.getElementById('year');

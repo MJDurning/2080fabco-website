@@ -24,7 +24,7 @@ and the POD store are the next phases after this website is online.
 PROJECT REVIEWS
 
 Preview customer form
-http://127.0.0.1:8095/#leave-a-review
+http://127.0.0.1:8095/custom-projects/#leave-a-review
 
 Preview admin sign-in
 http://127.0.0.1:8095/admin/
@@ -36,7 +36,7 @@ Both approval choices require customer permission. The uploaded photo is
 limited to 8 MB, resized to fit within 1200 by 1200 pixels, and converted
 to WebP with metadata removed. Only the processed photo is stored.
 
-Unpublish removes the review from the homepage on its next load and closes
+Unpublish removes the review from the Custom Projects page on its next load and closes
 the public photo URL immediately. The admin preview remains available.
 These actions take effect in the database.
 
@@ -57,3 +57,14 @@ manager. The passcode change form and Windows helper are for the preview.
 Deploy the Worker and verify its URL, CORS for the site, and private admin
 sign-in before publishing the GitHub Pages update. The public endpoint is
 configured on the Project Reviews section in index.html.
+
+PRODUCT-FIRST HOMEPAGE (2026-12-20 preview)
+
+The homepage (/) now leads with the shop's products. Capabilities, featured
+work, the project process, project contact and Project Reviews moved to
+/custom-projects/. Old links such as /#contact or /#leave-a-review forward to
+the same section on /custom-projects/.
+
+Launch day (January 1, 2027): delete the one line marked
+"LAUNCH: delete the next line" in index.html ("Online shop opens January 1,
+2027").
