@@ -21,7 +21,7 @@
     .not-found .actions { margin-top: 30px; }
     .not-found-photo { margin: 0; }
     .not-found-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line-strong); }
-    @media (max-width: 900px) { .not-found-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .not-found-grid { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 600px) { .not-found .actions .button { width: 100%; } }
   </style>
 </head>
@@ -33,18 +33,22 @@
         <img class="brand-logo" src="/assets/optimized/2080-logo-96.png" width="96" height="98" alt="2080 Fab Co. badge logo">
         <span class="brand-text"><span class="brand-name">2080 Fabrications Co.</span><span class="brand-sub">Delco, Pennsylvania</span></span>
       </a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
-        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="menu-toggle__text">Menu</span>
-      </button>
+
       <nav id="primary-nav" class="nav" aria-label="Main navigation">
-        <a href="/#capabilities">Capabilities</a>
-        <a href="/#work">Work</a>
-        <a href="/#process">Process</a>
+        <a href="https://shop.2080fabco.com/collections/wallets">Wallets</a>
+        <a href="https://shop.2080fabco.com/collections/wall-organizers">Wall Organizers</a>
+        <a href="https://shop.2080fabco.com/collections/hardwood-coasters">Hardwood Coasters</a>
+        <a href="https://shop.2080fabco.com/pages/contractor-portal">Contractor Portal</a>
         <a href="/#about">About</a>
-        <a href="https://shop.2080fabco.com" class="nav-shop">Shop <span class="ext" aria-hidden="true">&#8599;</span></a>
-        <a class="button primary nav-cta" href="/#contact">Start a project</a>
       </nav>
+
+      <div class="header-actions">
+        <a class="button primary header-shop" href="https://shop.2080fabco.com/">Shop All</a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+          <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="menu-toggle__text">Menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -54,11 +58,11 @@
         <div>
           <p class="spec-label"><span class="spec-code">404</span>Page not found</p>
           <h1>That part isn&rsquo;t on the shelf.</h1>
-          <p>The link may be old or mistyped. The main website, the shop and the project form are all one click away.</p>
+          <p>The link may be old or mistyped. The main website, the shop and custom projects are all one click away.</p>
           <div class="actions">
             <a class="button primary" href="/">Back to the main website</a>
-            <a class="button secondary" href="https://shop.2080fabco.com">Visit the 2080 Shop</a>
-            <a class="button secondary" href="/#contact">Start a project</a>
+            <a class="button secondary" href="https://shop.2080fabco.com/">Shop All Products</a>
+            <a class="button secondary" href="/custom-projects/#contact">Start a custom project</a>
           </div>
         </div>
         <figure class="not-found-photo">
@@ -77,13 +81,23 @@
         <img class="footer-logo" src="/assets/optimized/2080-logo-184.png" width="184" height="189" alt="2080 Fab Co. badge logo" loading="lazy" decoding="async">
         <p class="footer-tagline">Designed. Built. Delivered.</p>
       </div>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="/#capabilities">Capabilities</a>
-        <a href="/#work">Work</a>
-        <a href="/#about">About</a>
-        <a href="/#contact">Contact</a>
-        <a href="https://shop.2080fabco.com">Online Shop</a>
-      </nav>
+      <div class="footer-cols">
+        <nav class="footer-nav" aria-label="Shop">
+          <p class="footer-heading">Shop</p>
+          <a href="https://shop.2080fabco.com/">Shop All</a>
+          <a href="https://shop.2080fabco.com/collections/wallets">Wallets</a>
+          <a href="https://shop.2080fabco.com/collections/wall-organizers">Wall Organizers</a>
+          <a href="https://shop.2080fabco.com/collections/hardwood-coasters">Hardwood Coasters</a>
+          <a href="https://shop.2080fabco.com/pages/contractor-portal">Contractor Portal</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Company">
+          <p class="footer-heading">2080 Fab Co.</p>
+          <a href="/#about">About</a>
+          <a href="/custom-projects/">Custom Projects</a>
+          <a href="/custom-projects/#contact">Contact</a>
+          <a href="/custom-projects/#project-reviews">Project Reviews</a>
+        </nav>
+      </div>
       <nav class="footer-social" aria-label="Social media">
         <a href="https://www.facebook.com/2080FabCo" target="_blank" rel="noopener noreferrer" aria-label="2080 Fab Co. on Facebook (opens in a new tab)">Facebook</a>
         <a href="https://www.instagram.com/2080fabrications" target="_blank" rel="noopener noreferrer" aria-label="2080 Fab Co. on Instagram (opens in a new tab)">Instagram</a>

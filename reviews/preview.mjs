@@ -20,9 +20,12 @@ await mkdir(assetsDir, { recursive: true });
 for (const path of ['404.html', 'styles.css', 'script.js', 'site.webmanifest', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'icons', 'assets']) {
   await cp(join(websiteDir, path), join(assetsDir, path), { recursive: true });
 }
-const homepage = await readFile(join(websiteDir, 'index.html'), 'utf8');
-const previewHomepage = homepage.replace(/(<a class="footer-admin-link" href=")[^"]*"/, '$1/admin/"');
-await writeFile(join(assetsDir, 'index.html'), previewHomepage);
+// Pages whose footer Review Admin link points at the local preview admin
+for (const page of ['index.html', join('custom-projects', 'index.html')]) {
+  const html = await readFile(join(websiteDir, page), 'utf8');
+  await mkdir(dirname(join(assetsDir, page)), { recursive: true });
+  await writeFile(join(assetsDir, page), html.replace(/(<a class="footer-admin-link" href=")[^"]*"/, '$1/admin/"'));
+}
 
 const verifierPath = join(runtimeDir, 'preview-admin-passcode.sha256');
 const passcodePath = join(runtimeDir, 'preview-admin-passcode.txt');
