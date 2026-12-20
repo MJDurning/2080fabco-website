@@ -337,9 +337,17 @@ a.contact-card:hover { border-color: var(--steel-bright); color: var(--text); }
 .hero--product h1 { font-size: clamp(2.6rem, 4.9vw, 4.6rem); line-height: 0.95; }
 .hero--product .lede { max-width: 36rem; }
 .launch-note { margin-top: 16px; display: inline-flex; align-items: center; gap: 10px; padding-left: 14px; border-left: 2px solid var(--gold); color: var(--text-soft); font-size: 0.95rem; font-weight: 600; }
-.hero-photo { margin: 0; position: relative; }
-.hero-photo img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line-strong); }
-.hero-photo::before { content: ""; position: absolute; top: 12px; left: 12px; width: 16px; height: 16px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); z-index: 1; }
+.hero-actions { align-items: center; gap: 14px 24px; }
+.hero-custom-link { font-size: 1.0625rem; }
+/* Hero collage: wallet tile spans both rows, so it carries the most visual weight */
+.hero-collage { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: repeat(2, auto); gap: 12px; }
+.collage-tile { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-strong); background: var(--ink-2); }
+.collage-tile img { width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.collage-tile--wallet { grid-row: 1 / span 2; }
+.collage-tile--wallet picture { height: 100%; }
+.collage-tile--wallet img { aspect-ratio: auto; position: absolute; inset: 0; object-position: 54% 50%; }
+.collage-tile figcaption { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; font-size: 0.8125rem; font-weight: 600; color: var(--text); background: rgba(10, 13, 17, 0.8); border: 1px solid var(--line-strong); border-radius: 4px; }
+.collage-tile::before { content: ""; position: absolute; top: 10px; left: 10px; width: 14px; height: 14px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); z-index: 1; }
 
 /* Shop by category */
 .section--shop { padding-block: clamp(56px, 7vw, 96px); }
@@ -363,8 +371,11 @@ a.contact-card:hover { border-color: var(--steel-bright); color: var(--text); }
 .organizer-copy h2 { margin-top: 14px; }
 .organizer-copy p:not(.spec-label) { margin-top: 16px; color: var(--text-soft); max-width: 46ch; font-size: 1.1rem; }
 .organizer-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.path-card { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 132px; padding: 22px 56px 22px 22px; justify-content: flex-end; color: var(--text); background: var(--ink-3); border: 1px solid var(--line-strong); border-top: 2px solid var(--gold); border-radius: var(--radius); }
+.path-card { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 132px; padding: 0 56px 22px 22px; justify-content: flex-end; overflow: hidden; color: var(--text); background: var(--ink-3); border: 1px solid var(--line-strong); border-top: 2px solid var(--gold); border-radius: var(--radius); }
 .path-card:hover { color: var(--text); border-color: var(--steel-bright); border-top-color: var(--gold); }
+.path-media { display: block; width: calc(100% + 78px); max-width: none; margin: 0 -56px 14px -22px; aspect-ratio: 16 / 9; background: #e9e4da; border-bottom: 1px solid var(--line-strong); }
+.path-media img { width: 100%; height: 100%; object-fit: cover; }
+.path-media--screen img { object-position: left top; }
 .path-label { font-family: var(--font-display); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 .path-title { font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; line-height: 1; text-transform: uppercase; }
 .path-arrow { position: absolute; right: 20px; bottom: 20px; font-size: 1.4rem; color: var(--steel-bright); }
@@ -381,6 +392,29 @@ a.contact-card:hover { border-color: var(--steel-bright); color: var(--text); }
 .coaster-card:hover img { border-color: var(--steel-bright); }
 .coaster-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; }
 .coaster-meta { color: var(--muted); font-size: 0.9rem; }
+
+/* Wallet spotlight */
+.wallet-spotlight { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.wallet-photos { max-width: 580px; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; align-items: end; }
+.wallet-photo { margin: 0; }
+.wallet-photo img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line-strong); }
+.wallet-photo figcaption { margin-top: 10px; font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.wallet-copy h2 { margin-top: 14px; }
+.wallet-copy p:not(.spec-label) { margin-top: 16px; color: var(--text-soft); max-width: 44ch; font-size: 1.1rem; }
+.wallet-copy .actions { margin-top: 26px; }
+
+/* Custom work */
+.section--custom { background: linear-gradient(180deg, var(--ink), var(--ink-2)); }
+.custom-head { margin-bottom: clamp(28px, 4vw, 44px); align-items: flex-end; }
+.custom-head h2 { margin-top: 14px; }
+.capability-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.capability-card { display: flex; flex-direction: column; background: var(--ink-3); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.capability-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.capability-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; flex: 1; }
+.capability-body p { color: var(--muted); }
+.capability-example { margin-top: auto !important; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text-soft) !important; }
+.capability-example span { display: block; font-family: var(--font-display); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+.custom-more { margin-top: 24px; color: var(--muted); }
 
 /* Made in Delco */
 .about-photo img { height: auto; }
@@ -404,7 +438,14 @@ a.contact-card:hover { border-color: var(--steel-bright); color: var(--text); }
 
 @media (max-width: 900px) {
   .hero--product .hero-grid, .organizer-band, .coaster-feature { grid-template-columns: minmax(0, 1fr); }
-  .hero-photo img { aspect-ratio: 4 / 3; }
+  .organizer-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-collage { gap: 8px; }
+  .wallet-spotlight { grid-template-columns: minmax(0, 1fr); }
+  .wallet-copy { order: -1; }
+  .capability-cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .capability-card { flex-direction: row; }
+  .capability-card picture { flex: 0 0 38%; }
+  .capability-card img { height: 100%; aspect-ratio: auto; min-height: 150px; }
   .category-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .category-card { flex-direction: row; align-items: stretch; }
   .category-media { flex: 0 0 44%; aspect-ratio: auto; min-height: 128px; border-bottom: 0; border-right: 1px solid var(--line); }
@@ -419,8 +460,19 @@ a.contact-card:hover { border-color: var(--steel-bright); color: var(--text); }
   .launch-note { display: flex; }
   .category-name { font-size: 1.35rem; }
   .category-desc { font-size: 0.9rem; }
-  .organizer-paths { grid-template-columns: 1fr; gap: 12px; }
+  .organizer-paths { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .path-card { min-height: 96px; }
+  .hero-actions .button { width: 100%; }
+  .hero-actions { justify-content: center; }
+  .collage-tile figcaption { font-size: 0.8125rem; left: 6px; bottom: 6px; padding: 4px 7px 4px 4px; gap: 6px; }
+  .collage-tile figcaption .spec-code { display: none; }
+  .wallet-photos { gap: 10px; }
+  .wallet-photo figcaption { font-size: 0.8125rem; letter-spacing: 0.06em; }
+  .wallet-copy .actions .button { width: 100%; }
+  .custom-head .button { width: 100%; }
+  .capability-card { flex-direction: column; }
+  .capability-card picture { flex: none; }
+  .capability-card img { aspect-ratio: 16 / 9; min-height: 0; }
   .coaster-cards { gap: 12px; }
   .coaster-name { font-size: 1.1rem; }
   .footer-cols { grid-template-columns: 1fr 1fr; }

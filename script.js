@@ -37,7 +37,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
 
 // One restrained reveal per element, skipped entirely under prefers-reduced-motion
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealTargets = document.querySelectorAll('.ledger-row, .work-card, .step, .shop-grid > *, .about-grid > *, .contact-grid > *, .category-grid > li, .organizer-band > *, .coaster-feature > *');
+const revealTargets = document.querySelectorAll('.ledger-row, .work-card, .step, .shop-grid > *, .about-grid > *, .contact-grid > *, .category-grid > li, .organizer-band > *, .wallet-spotlight > *, .coaster-feature > *, .capability-cards > li');
 if (!reduceMotion && 'IntersectionObserver' in window) {
   revealTargets.forEach(el => el.classList.add('reveal'));
   const io = new IntersectionObserver((entries) => {
